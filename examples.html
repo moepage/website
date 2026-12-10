@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例 — moe.page</title>
+<meta name="description" content="moe.page 域名配置示例：CNAME、TXT、A 记录等常见写法。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23e0457b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="/">moe<span>.page</span></a>
+    <nav>
+      <a href="rules.html">指南</a>
+      <a href="examples.html" aria-current="page">示例</a>
+      <a href="https://github.com/moepage/subdomain">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>示例</h1>
+    <p class="lead">不知道怎么写？照着改就好。每个文件都放在 <code>records/</code> 目录下。</p>
+  </div>
+
+  <section id="real">
+    <h2>仓库里的真实记录</h2>
+
+    <div class="example">
+      <h3>托管在 Cloudflare Pages 的网站</h3>
+      <p>用 <code>CNAME</code> 指向 Pages 给你的地址，并开启代理。</p>
+      <div class="file"><span><b>records/mars.json</b></span><span>→ mars.moe.page</span></div>
+<pre><code>{
+  "owner": {
+    "username": "maoawa"
+  },
+  "domain": "mars",
+  "records": {
+    "CNAME": ["maao-cc.pages.dev"]
+  },
+  "proxied": true
+}</code></pre>
+      <p class="note">记得在 Cloudflare Pages 的项目设置里，把 <code>mars.moe.page</code> 加为自定义域名。</p>
+    </div>
+
+    <div class="example">
+      <h3>只放一段文字</h3>
+      <p>这是 moe.page 第一次成功合并的测试记录：没有网站，只有一条 <code>TXT</code>。</p>
+      <div class="file"><span><b>records/secondrecord.json</b></span><span>→ secondrecord.moe.page</span></div>
+<pre><code>{
+  "owner": {
+    "username": "github-actions-test",
+    "email": "test@moe.page"
+  },
+  "domain": "secondrecord",
+  "records": {
+    "TXT": [
+      "Meow! This is the first successful merge test! It works! 🎉"
+    ]
+  },
+  "proxied": false
+}</code></pre>
+      <p class="note">可以用 <code>dig TXT secondrecord.moe.page</code> 查看这段文字。</p>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <h2>常见写法</h2>
+
+    <div class="example">
+      <h3>自己的服务器</h3>
+      <p>用 <code>A</code> 指向 IPv4，<code>AAAA</code> 指向 IPv6，两个可以同时写，但每种只能填一个地址。</p>
+      <div class="file"><span><b>records/luna.json</b></span><span>→ luna.moe.page</span></div>
+<pre><code>{
+  "owner": { "username": "your-github-username" },
+  "domain": "luna",
+  "records": {
+    "A": ["1.2.3.4"],
+    "AAAA": ["2001:db8::1"]
+  },
+  "proxied": false
+}</code></pre>
+      <p class="note"><span class="no">✗ 不要这样写：</span><code>"A": ["1.2.3.4", "5.6.7.8"]</code>。同一种记录填多个 IP 的申请通常不会被接受，以前通过的也会逐步清理。</p>
+    </div>
+
+    <div class="example">
+      <h3>GitHub Pages</h3>
+      <p>指向 <code>你的用户名.github.io</code>，再在仓库的 Pages 设置里填上自定义域名。</p>
+      <div class="file"><span><b>records/luna.json</b></span><span>→ luna.moe.page</span></div>
+<pre><code>{
+  "owner": { "username": "your-github-username" },
+  "domain": "luna",
+  "records": {
+    "CNAME": ["your-github-username.github.io"]
+  },
+  "proxied": false
+}</code></pre>
+    </div>
+
+    <div class="example">
+      <h3>验证记录（比如 Bluesky 用户名）</h3>
+      <p>验证用的记录单独建一个文件，名字带上前缀。值按平台给你的填写。</p>
+      <div class="file"><span><b>records/_atproto.luna.json</b></span><span>→ _atproto.luna.moe.page</span></div>
+<pre><code>{
+  "owner": { "username": "your-github-username" },
+  "domain": "_atproto.luna",
+  "records": {
+    "TXT": ["did=did:plc:xxxxxxxxxxxxxxxxxxxxxxxx"]
+  },
+  "proxied": false
+}</code></pre>
+      <p class="note">如果 <code>luna</code> 用了 <code>CNAME</code>，就不能在它上面再加 <code>TXT</code>，放在这样的子名称上正好不冲突。</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="note" style="margin:0">字段的含义和审核流程见 <a href="rules.html">申请指南与规则</a>。</p>
+  </section>
+
+  <footer>
+    <span>由 <a href="https://github.com/zknmoe">zknmoe</a> 搭建，与 <a href="https://maao.cc">maoawa</a> 一起维护</span>
+    <span>GitHub × Cloudflare</span>
+  </footer>
+
+</div>
+</body>
+</html>

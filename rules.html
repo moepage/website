@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>申请指南与规则 — moe.page</title>
+<meta name="description" content="如何申请 .moe.page 二级域名：步骤、配置模板、字段说明和使用规则。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23e0457b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="/">moe<span>.page</span></a>
+    <nav>
+      <a href="rules.html" aria-current="page">指南</a>
+      <a href="examples.html">示例</a>
+      <a href="https://github.com/moepage/subdomain">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>申请指南与规则</h1>
+    <p class="lead">只需一个 Pull Request，就能拥有你的专属 <code>.moe.page</code> 域名。</p>
+  </div>
+
+  <section id="steps">
+    <h2>申请步骤</h2>
+
+    <h3><span class="n">1</span>Fork 仓库</h3>
+    <p>打开 <a href="https://github.com/moepage/subdomain">moepage/subdomain</a>，点击右上角的 <b>Fork</b>，把项目复制到你自己的 GitHub 账号下。</p>
+
+    <h3><span class="n">2</span>新建域名文件</h3>
+    <p>在你 Fork 后的仓库里进入 <code>records/</code> 文件夹，点击 <b>Add file → Create new file</b>。文件名就是你想要的子域名，以 <code>.json</code> 结尾：想要 <code>luna.moe.page</code>，就叫 <code>luna.json</code>。</p>
+
+    <h3><span class="n">3</span>填写配置</h3>
+    <p>把下面的模板复制进去，改成你自己的信息。更多写法见 <a href="examples.html">示例</a>。</p>
+<pre><code>{
+  "owner": {
+    "username": "你的GitHub用户名",
+    "email": "你的联系邮箱（可选）"
+  },
+  "domain": "luna",
+  "records": {
+    "A": ["1.2.3.4"]
+  },
+  "proxied": false
+}</code></pre>
+
+    <h3><span class="n">4</span>提交 Pull Request</h3>
+    <p>回到你仓库的首页，点击 <b>Contribute → Open pull request</b>，目标分支选 <code>main</code>，在描述里简单介绍一下你的网站是做什么的。提交说明保留 GitHub 默认的（比如 <code>Create luna.json</code>）就行，不需要特殊格式。</p>
+  </section>
+
+  <section id="fields">
+    <h2>字段说明</h2>
+    <dl class="fields">
+      <dt>owner</dt>
+      <dd>你的 GitHub 用户名和可选的联系邮箱。用户名要和 PR 作者一致，机器人才能自动检查。邮箱会出现在公开仓库里，不想公开可以不填。</dd>
+      <dt>domain</dt>
+      <dd>你想要的子域名，必须和文件名完全一致，全部小写。</dd>
+      <dt>records</dt>
+      <dd>DNS 记录。<code>A</code> 指向 IPv4 地址，<code>AAAA</code> 指向 IPv6 地址，<code>CNAME</code> 指向另一个域名，<code>TXT</code> 是任意文本，常用于验证。值可以是字符串，也可以是字符串数组。<code>A</code> 和 <code>AAAA</code> 各只能填一个地址。</dd>
+      <dt>proxied</dt>
+      <dd>是否开启 Cloudflare 代理（橙色云朵），填 <code>true</code> 或 <code>false</code>，只对 A、AAAA、CNAME 有效。不确定就填 <code>false</code>。</dd>
+      <dt>ttl</dt>
+      <dd>可选。<code>1</code> 表示自动，或填 <code>60</code> 到 <code>86400</code> 之间的秒数，默认 <code>120</code>。</dd>
+    </dl>
+    <p class="note">也支持 <code>wiki.luna</code> 这样的多级名称，以及 <code>_atproto.luna</code> 这样的验证记录。</p>
+  </section>
+
+  <section id="review">
+    <h2>审核流程</h2>
+    <ol>
+      <li>机器人检查提交信息、JSON 和 DNS 格式，以及已有记录的归属，并把结果写在 PR 评论里。有问题的话，直接在同一个 PR 里修改就好，不用新开。</li>
+      <li>检查通过后，由管理员审核，批准后合并，或者说明原因后拒绝。</li>
+      <li>合并后，GitHub Actions 会自动部署 DNS 记录。DNS 生效可能需要一点时间。</li>
+    </ol>
+  </section>
+
+  <section id="rules">
+    <h2>规则</h2>
+    <ul class="plain">
+      <li>禁止用于任何非法或不当内容，包括但不限于钓鱼、诈骗、恶意软件、垃圾邮件和成人内容。</li>
+      <li>如果记录里有 <code>CNAME</code>，就不能再有其他任何类型的记录，而且只能有一个目标。</li>
+      <li><code>A</code> 和 <code>AAAA</code> 各只能有一个地址。填了多个 IP 的申请通常不会被接受；之前已经通过的多 IP 记录，也会逐步清理，请改成只保留一个地址。</li>
+      <li>已登记的域名及其子域名归原所有者，别人无法通过自动审核占用。</li>
+      <li>所有权转移、删除记录或清理旧 DNS 值，需要管理员人工处理。</li>
+      <li>我们保留随时删除被滥用域名的权利。</li>
+    </ul>
+    <p class="note">自动检查只验证格式，不判断网站内容是否合规。moe.page 是为初学者和需要一点帮助的朋友准备的，如果你的项目已经很重要或初具规模，真心建议你买一个属于自己的顶级域名。</p>
+  </section>
+
+  <footer>
+    <span>由 <a href="https://github.com/zknmoe">zknmoe</a> 搭建，与 <a href="https://maao.cc">maoawa</a> 一起维护</span>
+    <span>GitHub × Cloudflare</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moe.page — 免费的萌系二级域名</title>
+<meta name="description" content="moe.page 是一个免费、开放的二级域名，给你的个人网站、博客和小项目一个可爱的地址。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23e0457b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="/">moe<span>.page</span></a>
+    <nav>
+      <a href="rules.html">指南</a>
+      <a href="examples.html">示例</a>
+      <a href="https://github.com/moepage/subdomain">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>为你的想法，安个萌萌的家</h1>
+    <p class="lead">moe.page 是一个免费、开放的二级域名。<br>愿它能成为你创造之旅的温暖起点。</p>
+
+    <label class="try" for="name">
+      <input id="name" type="text" placeholder="your-idea" spellcheck="false" autocomplete="off" maxlength="40" aria-label="想要的名字"><span class="tld">.moe.page</span>
+    </label>
+    <p class="hint">试着输入你想要的名字</p>
+
+    <a class="cta" href="https://github.com/moepage/subdomain">获取我的域名</a>
+    <a href="#how">怎么申请？</a>
+  </div>
+
+  <section id="how">
+    <h2>怎么申请</h2>
+    <ol>
+      <li>把 <a href="https://github.com/moepage/subdomain">仓库</a> Fork 到你自己的 GitHub 账号下。</li>
+      <li>在 <code>records/</code> 目录下新建一个以域名命名的文件，比如 <code>luna.json</code>，写上你的 DNS 记录：
+<pre><code>{
+  "owner": { "username": "your-github-username" },
+  "domain": "luna",
+  "records": { "A": ["1.2.3.4"] },
+  "proxied": false
+}</code></pre></li>
+      <li>提交 Pull Request，在描述里用一句话介绍你的网站。机器人检查通过后，由管理员审核合并，DNS 会自动部署。</li>
+    </ol>
+    <p class="note">支持 A、AAAA、CNAME、TXT 记录。提交说明不需要特殊格式。字段说明和审核流程见 <a href="rules.html">完整指南</a>，常见写法见 <a href="examples.html">示例</a>。</p>
+  </section>
+
+  <section id="rules">
+    <h2>规则</h2>
+    <dl>
+      <dt>欢迎</dt>
+      <dd>个人网站、博客、作品集、开源项目主页，以及其他合法的创意用途。</dd>
+      <dt>禁止</dt>
+      <dd>钓鱼、诈骗、恶意软件、垃圾邮件、成人内容，以及其他违法或不当内容。被滥用的域名会被随时删除。</dd>
+      <dt>注意</dt>
+      <dd>有 <code>CNAME</code> 记录时不能再加其他类型的记录。<code>A</code> 和 <code>AAAA</code> 各只能填一个 IP。已登记的域名及其子域名归原所有者。</dd>
+    </dl>
+    <p class="note">moe.page 是为初学者和需要一点帮助的朋友准备的。如果你的项目已经很重要或初具规模，真心建议你买一个属于自己的顶级域名。</p>
+    <p class="note"><a href="rules.html#rules">查看完整规则 →</a></p>
+  </section>
+
+  <footer>
+    <span>由 <a href="https://github.com/zknmoe">zknmoe</a> 搭建，与 <a href="https://maao.cc">maoawa</a> 一起维护</span>
+    <span>GitHub × Cloudflare</span>
+  </footer>
+
+</div>
+<script>
+  const input = document.getElementById('name');
+  const fit = () => { input.style.width = Math.max(input.value.length || 9, 3) + 'ch'; };
+  input.addEventListener('input', () => {
+    const clean = input.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+    if (clean !== input.value) input.value = clean;
+    fit();
+  });
+</script>
+</body>
+</html>
